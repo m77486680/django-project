@@ -54,7 +54,7 @@ class RegistrationTests(EventTestCase):
 
     def test_who_may_register_and_cancel(self):
         theirs = self.register('ravi')
-        self.assertEqual(self.post('cancel_registration').status_code, 404)
+        self.assertContains(self.post('cancel_registration'), 'no active registration')
         theirs.refresh_from_db()
         self.assertEqual(theirs.status, 'registered')
 

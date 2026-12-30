@@ -31,9 +31,11 @@ class SignupForm(BootstrapFormMixin, UserCreationForm):
         model = User
         fields = ['username', 'first_name', 'last_name', 'email']
 
-    @transaction.atomic
     def save(self):
-        user = super().save()
-        Profile.objects.create(user=user, department=self.cleaned_data['department'],
-                               phone=self.cleaned_data['phone'])
+        # Hash outside the transaction: it is slow, and the transaction holds SQLite's write lock.
+        user = super().save(commit=False)
+        with transaction.atomic():
+            user.save()
+            Profile.objects.create(user=user, department=self.cleaned_data['department'],
+                                   phone=self.cleaned_data['phone'])
         return user

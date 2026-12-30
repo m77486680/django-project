@@ -5,7 +5,7 @@ from django.utils import timezone
 
 from accounts.forms import BootstrapFormMixin
 
-from .models import Event, Registration
+from .models import Event
 
 MAX_BANNER_BYTES = 2 * 1024 * 1024
 
@@ -22,14 +22,6 @@ class EventForm(BootstrapFormMixin, forms.ModelForm):
             'registration_deadline': forms.DateTimeInput(attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
         }
 
-    def clean_capacity(self):
-        capacity = self.cleaned_data['capacity']
-        if self.instance.pk:
-            taken = self.instance.registrations.filter(status=Registration.Status.REGISTERED).count()
-            if capacity < taken:
-                raise forms.ValidationError(f'{taken} students are already registered.')
-        return capacity
-
     def clean_banner(self):
         banner = self.cleaned_data['banner']
         if 'banner' in self.files and banner and banner.size > MAX_BANNER_BYTES:
@@ -39,8 +31,12 @@ class EventForm(BootstrapFormMixin, forms.ModelForm):
     def clean(self):
         data = super().clean()
         date, time = data.get('date'), data.get('time')
-        # Only when changed, so past events stay editable.
-        if date and time and {'date', 'time'} & set(self.changed_data):
+        # Only when moved, so past events stay editable. Compared to the minute: the time input drops
+        # the seconds that Django Admin can store.
+        def minute(day, clock):
+            return day, clock and clock.replace(second=0, microsecond=0)
+
+        if date and time and minute(date, time) != minute(self.initial.get('date'), self.initial.get('time')):
             if timezone.make_aware(datetime.combine(date, time)) < timezone.now():
                 self.add_error('date', 'The event cannot start in the past.')
         return data

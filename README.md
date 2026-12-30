@@ -48,7 +48,8 @@ Run it again before a presentation to refresh the dates. **That deletes everythi
 
 - Students see published events only. Events leave the list the day after they happen.
 - One registration per student and event, never more than the capacity, none after the deadline.
-- Students can cancel until the event starts. Admins may register someone after the deadline, not beyond capacity.
+- Students can cancel until the event starts.
+- An event with registrations cannot go back to draft (cancel it), or drop its capacity below the number registered. Admins may register someone after the deadline, not beyond capacity.
 - Organizers manage only their own events. They cancel events; only admins delete them.
 
 ## Layout

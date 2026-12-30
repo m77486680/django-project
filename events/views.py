@@ -79,10 +79,15 @@ class RegisterView(StudentRequiredMixin, View):
 
 class CancelRegistrationView(LoginRequiredMixin, View):
     # Not student-only: someone promoted to organizer must still be able to cancel.
+    def get(self, request, pk):
+        return redirect('dashboard')
+
     def post(self, request, pk):
-        registration = get_object_or_404(Registration.objects.select_related('event'), event_id=pk,
-                                         student=request.user, status=Registration.Status.REGISTERED)
-        if registration.event.starts_at <= timezone.now():
+        registration = (Registration.objects.select_related('event')
+                        .filter(event_id=pk, student=request.user, status=Registration.Status.REGISTERED).first())
+        if registration is None:  # double click or a stale tab
+            messages.info(request, 'You have no active registration for that event.')
+        elif registration.event.starts_at <= timezone.now():
             messages.error(request, 'The event has started, so it can no longer be cancelled.')
         else:
             registration.status = Registration.Status.CANCELLED
@@ -152,6 +157,9 @@ class ParticipantListView(OwnEventsMixin, DetailView):
 
 
 class CloseRegistrationView(OwnEventsMixin, View):
+    def get(self, request, pk):
+        return redirect('organizer_dashboard')
+
     def post(self, request, pk):
         event = get_object_or_404(self.get_queryset(), pk=pk)
         now = timezone.now()

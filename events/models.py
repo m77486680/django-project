@@ -66,9 +66,20 @@ class Event(models.Model):
         return timezone.make_aware(datetime.combine(self.date, self.time))
 
     def clean(self):
+        # Shared by the organizer form and Django Admin.
+        errors = {}
         if self.date and self.time and self.registration_deadline:
             if self.registration_deadline > self.starts_at:
-                raise ValidationError({'registration_deadline': 'Registration must close before the event starts.'})
+                errors['registration_deadline'] = 'Registration must close before the event starts.'
+        if self.pk:
+            taken = self.registrations.filter(status=Registration.Status.REGISTERED).count()
+            if self.capacity is not None and self.capacity < taken:
+                errors['capacity'] = f'{taken} students are already registered.'
+            # A draft page 404s, so registered students could no longer see or cancel.
+            if self.status == self.Status.DRAFT and taken:
+                errors['status'] = 'Students are registered: cancel the event instead of making it a draft.'
+        if errors:
+            raise ValidationError(errors)
 
 
 class Registration(models.Model):

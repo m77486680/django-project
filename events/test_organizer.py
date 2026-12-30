@@ -97,7 +97,9 @@ class OrganizerTests(EventTestCase):
 
     def test_close_registration(self):
         url = reverse('close_registration', args=[self.event.pk])
-        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertRedirects(self.client.get(url), reverse('organizer_dashboard'))
+        self.event.refresh_from_db()
+        self.assertTrue(self.event.registration_open)
         self.client.post(url)
         self.event.refresh_from_db()
         self.assertFalse(self.event.registration_open)
