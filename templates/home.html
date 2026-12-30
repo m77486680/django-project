@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-4 p-md-5 bg-body-tertiary rounded-3 mb-4">
+  <h1>Campus Event &amp; Registration Portal</h1>
+  <p class="lead">Discover college events and register online.</p>
+  <a class="btn btn-primary" href="{% url 'event_list' %}">Browse events</a>
+</div>
+<h2 class="h4">Upcoming events</h2>
+{% if events %}
+  {% include "events/_cards.html" %}
+{% else %}
+  <p>No upcoming events yet.</p>
+{% endif %}
+{% endblock %}

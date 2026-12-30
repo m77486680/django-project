@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Events - Campus Events{% endblock %}
+{% block content %}
+<h1 class="h3">Upcoming events</h1>
+<form class="row g-2 align-items-end mb-4" method="get">
+  <div class="col-md-6">
+    <label class="form-label" for="q">Search</label>
+    <input class="form-control" type="search" id="q" name="q" value="{{ q }}" placeholder="Title, description or venue">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="category">Category</label>
+    <select class="form-select" id="category" name="category">
+      <option value="">All categories</option>
+      {% for value, label in categories %}
+      <option value="{{ value }}"{% if value == category %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+</form>
+{% if events %}
+  <h2 class="visually-hidden">Results</h2>
+  {% include "events/_cards.html" %}
+{% else %}
+  <p>No events found. <a href="{% url 'event_list' %}">Clear filters</a></p>
+{% endif %}
+{% endblock %}

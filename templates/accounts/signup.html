@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign up - Campus Events{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h1 class="h3">Create a student account</h1>
+    <p class="text-body-secondary">Organizing events? Sign up, then ask an admin to grant organizer access.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}<div class="mb-3">{{ field.as_field_group }}</div>{% endfor %}
+      <button class="btn btn-primary" type="submit">Sign up</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

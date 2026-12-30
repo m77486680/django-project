@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My dashboard - Campus Events{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Upcoming registrations</h1>
+  <a class="btn btn-outline-primary" href="{% url 'my_events' %}">My Events</a>
+</div>
+{% if registrations %}
+  <p>Open an event to cancel your registration.</p>
+  {% include "events/_registrations.html" %}
+{% else %}
+  <p>You have no upcoming events. <a href="{% url 'event_list' %}">Browse events</a></p>
+{% endif %}
+{% endblock %}

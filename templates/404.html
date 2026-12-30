@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Page not found - Campus Events{% endblock %}
+{% block content %}
+<h1 class="h3">Page not found</h1>
+<p>That page doesn't exist or is no longer available. <a href="{% url 'event_list' %}">Browse events</a></p>
+{% endblock %}

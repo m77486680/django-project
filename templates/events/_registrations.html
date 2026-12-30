@@ -1,0 +1,9 @@
+<ul class="list-group">
+  {% for r in registrations %}
+  <li class="list-group-item">
+    <h2 class="h5 mb-1">{% if r.event.status == "published" %}<a href="{% url 'event_detail' r.event.pk %}">{{ r.event.title }}</a>{% else %}{{ r.event.title }}{% endif %}</h2>
+    <p class="mb-1">{{ r.event.date }}, {{ r.event.time }} &middot; {{ r.event.venue }}</p>
+    <p class="mb-0 text-body-secondary">No. {{ r.pk }} &middot; {% if r.event.status == "cancelled" %}Event cancelled{% else %}{{ r.get_status_display }}{% endif %} &middot; registered {{ r.registered_at }}</p>
+  </li>
+  {% endfor %}
+</ul>

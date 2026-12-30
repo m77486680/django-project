@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My Events - Campus Events{% endblock %}
+{% block content %}
+<h1 class="h3">My Events</h1>
+<p>Your full registration history. <a href="{% url 'student_dashboard' %}">Back to dashboard</a></p>
+{% if registrations %}
+  {% include "events/_registrations.html" %}
+{% else %}
+  <p>You haven't registered for anything yet. <a href="{% url 'event_list' %}">Browse events</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Participants - Campus Events{% endblock %}
+{% block content %}
+<h1 class="h3">Participants: {{ event.title }}</h1>
+<p>{{ participants|length }} of {{ event.capacity }} seats taken. <a href="{% url 'organizer_dashboard' %}">Back to my events</a></p>
+{% if participants %}
+<div class="table-responsive">
+  <table class="table">
+    <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Phone</th><th>Registered</th></tr></thead>
+    <tbody>
+      {% for r in participants %}
+      <tr>
+        <td>{{ r.student.get_full_name|default:r.student.username }}</td>
+        <td>{{ r.student.email }}</td>
+        <td>{{ r.student.profile.department }}</td>
+        <td>{{ r.student.profile.phone }}</td>
+        <td class="text-nowrap">{{ r.registered_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>No one has registered yet.</p>
+{% endif %}
+{% endblock %}
